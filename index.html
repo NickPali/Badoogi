@@ -1,82 +1,799 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101716"><title>Badoogi — Private play</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1413">
+<title>Badoogi — Private play</title>
 <style>
-:root{color-scheme:dark;--bg:#101716;--panel:#1a2422;--line:#354641;--muted:#a1b4ad;--text:#eef3ed;--gold:#e5c28a;--green:#77c6a3}*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--text)}main{max-width:1040px;margin:auto;padding:22px 16px 32px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}.brand{font-weight:800;font-size:25px;letter-spacing:.19em;color:var(--gold)}.sub,.small{font-size:12px;color:var(--muted)}button,select{font:inherit;color:var(--text);background:#253530;border:1px solid #496058;border-radius:8px;padding:9px 13px;cursor:pointer}button:hover:not(:disabled){border-color:var(--gold)}button:disabled{opacity:.45;cursor:default}button.primary{background:var(--gold);color:#1c2019;border-color:var(--gold);font-weight:750}.toolbar{display:flex;gap:8px;flex-wrap:wrap}.scorebar{display:flex;justify-content:space-between;gap:10px;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;margin-bottom:12px;flex-wrap:wrap}.scorebar strong{color:var(--gold)}.table{border:1px solid #42675b;border-radius:18px;background:radial-gradient(ellipse at 50% 45%,#254b3f,#172f29 85%);padding:16px;box-shadow:inset 0 0 0 5px #172d28}.playerbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 0 10px;flex-wrap:wrap}.playerbar strong{font-size:15px}.tag{font-size:12px;color:#c1d4cb}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.rowbox{min-width:0;border:1px solid #597267;border-radius:10px;background:#102b23a0;padding:9px 6px;display:flex;flex-direction:column;gap:8px;align-items:center;min-height:110px;position:relative}.rowbox.playable{cursor:pointer;border-color:#d9be84;box-shadow:0 0 0 1px #d9be8430}.rowbox.playable:hover,.rowbox.playable:focus-visible{background:#315e4c;outline:2px solid var(--gold)}.rowlabel{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:#b6c9bf}.cards{display:flex;gap:3px;justify-content:center;width:100%}.card{width:clamp(23px,4.3vw,44px);aspect-ratio:0.72;border-radius:5px;background:#f7f4eb;color:#172221;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;line-height:1.05;border:1px solid #d1d2c8;padding:0;flex:0 1 auto;min-width:0;font-size:clamp(12px,1.7vw,19px);box-shadow:0 2px 3px #0004}.card.red{color:#ba3545}.card .suit{font-size:1.05em}.card.empty{background:#18352b;border:1px dashed #57776a;box-shadow:none;color:#75958a;font-size:13px}.card.back{background:repeating-linear-gradient(45deg,#284a55,#284a55 3px,#375b65 3px,#375b65 6px);border:1px solid #80989a;color:#c3d0d0}.rank{font-size:11px;min-height:16px;text-align:center;color:#d3e1d9}.win{border-color:#78d2a4!important}.lose{border-color:#b47575!important}.tie{border-color:#d8c08c!important}.centerline{display:flex;align-items:center;justify-content:center;gap:10px;margin:13px 0;color:var(--gold);font-size:11px;letter-spacing:.15em}.centerline:before,.centerline:after{content:'';flex:1;height:1px;background:#5b786b}.handzone{margin-top:14px;padding:15px;border-radius:12px;background:#111d19bb;border:1px solid #3f5a4d}.handzone .cards{gap:8px;min-height:70px;align-items:center;flex-wrap:wrap}.handzone .card{width:54px;flex:none;font-size:24px;transition:transform .12s}.handzone button.card{cursor:pointer}.handzone button.card.selected{transform:translateY(-6px);outline:3px solid var(--gold);outline-offset:2px}.actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:14px}.status{text-align:center;color:#e7d5ac;min-height:25px;margin:12px 0 0;font-size:14px}.result{margin-top:12px;padding:16px;border:1px solid #776a46;border-radius:12px;background:#272b22}.result h2{margin:0 0 7px;font-size:21px;color:var(--gold)}.result p{margin:5px 0}.reveal{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:9px}.reveal .cards{width:auto}.reveal .card{width:34px;font-size:14px}.log{margin-top:15px;border:1px solid var(--line);border-radius:10px;padding:12px 15px;background:var(--panel)}.log summary{cursor:pointer;color:var(--muted);font-size:13px}.log p{margin:7px 0;font-size:13px;color:#c1cfc7}.rules{font-size:12px;color:var(--muted);line-height:1.6;margin-top:14px}.hidden{display:none!important}@media(max-width:620px){main{padding:12px 8px}.table{padding:10px 7px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.rowbox{min-height:95px}.card{width:clamp(25px,7vw,39px);font-size:15px}.handzone{padding:10px}.handzone .card{width:43px;font-size:20px}.handzone .cards{gap:6px}.brand{font-size:21px}}
-
-/* Mobile and touch layout; preserve zoom and safe areas. */
-body{overscroll-behavior-y:none}main{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right));padding-bottom:max(32px,env(safe-area-inset-bottom))}button,.rowbox.playable{touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}#invite{font-size:16px;min-width:0}#inviteBox .actions{justify-content:flex-start}#leave.hidden{display:none!important}
-@media(max-width:760px){
-main{padding-top:max(10px,env(safe-area-inset-top));padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right));padding-bottom:max(16px,env(safe-area-inset-bottom))}header{gap:8px;margin-bottom:10px;align-items:center}.brand{font-size:21px}.sub{font-size:11px}.toolbar{gap:6px}button{min-height:44px;padding:8px 10px;font-size:13px}.scorebar{padding:8px 10px;gap:5px 10px;margin-bottom:7px;font-size:12px}.scorebar #turn{flex-basis:100%}.table{padding:9px 6px;border-radius:12px;box-shadow:none}.playerbar{gap:4px;margin:2px 2px 5px}.playerbar strong{font-size:13px}.tag{font-size:11px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.rowbox{min-height:0;padding:5px 3px;gap:4px;border-radius:7px}.rowlabel{font-size:10px;letter-spacing:.06em}.cards{gap:2px}.rowbox .card{flex:1 1 0;width:0;max-width:42px;font-size:clamp(12px,3.7vw,17px);border-radius:3px}.rank{font-size:10px;min-height:12px;line-height:1.2}.centerline{margin:7px 0;font-size:9px}.handzone{position:sticky;bottom:0;z-index:3;margin-top:9px;padding:8px 5px max(8px,env(safe-area-inset-bottom));background:#111d19;border-radius:9px;box-shadow:0 -5px 16px #0c181670}.handzone .cards{gap:5px;min-height:54px;flex-wrap:nowrap;padding:5px 1px 0}.handzone .card{width:clamp(32px,11vw,54px);font-size:clamp(18px,5vw,25px);min-height:44px;flex:0 1 auto}.handzone button.card.selected{transform:translateY(-3px);outline-width:2px;outline-offset:1px}.handzone .actions{margin-top:8px;gap:5px}.handzone .actions button{flex:1 1 auto}.status{font-size:12px;margin:6px 0 0;min-height:15px}.result{padding:12px}.result h2{font-size:19px}.result .actions{gap:6px}.reveal .cards{max-width:100%}.log{margin-top:9px}.rules{font-size:11px}.rowbox.playable{border:2px solid var(--gold);padding:4px 2px}.rowbox.playable .rowlabel{color:var(--gold)}
+:root{
+  color-scheme:dark;
+  --bg:#09110f;
+  --bg-2:#0f1917;
+  --panel:#15211f;
+  --panel-2:#1a2926;
+  --line:#2b433d;
+  --line-2:#44635b;
+  --muted:#98aea6;
+  --text:#edf5f2;
+  --gold:#e2c182;
+  --gold-2:#b88c47;
+  --green:#6fd0a4;
+  --green-2:#8ae2b8;
+  --red:#e17f7f;
+  --blue:#8bc3ff;
+  --felt-a:#1f4b3c;
+  --felt-b:#0f2a23;
+  --shadow:0 24px 60px rgba(0,0,0,.35);
 }
-@media (max-width:760px) and (orientation:landscape){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.handzone{position:static}.rowbox .card{font-size:13px}.handzone .cards{min-height:44px}.handzone .card{width:39px;font-size:18px}}
-</style></head><body><main>
-<header><div><div class="brand">BADOOGI</div><div class="sub">Heads-up poker strategy · Private online play · 0.6</div></div><div class="toolbar"><button id="sound" type="button" aria-pressed="true">Sound: On</button><button id="leave" class="hidden">Leave room</button></div></header>
-<section id="lobby" class="result"><h2>Play with a friend</h2><p id="lobbyStatus">Create a private table and send your friend the invitation link.</p><div class="actions"><button id="create" class="primary">Create private room</button><button id="join" class="primary hidden">Join private room</button></div></section><section id="game" class="hidden"><div class="scorebar"><span id="score"></span><span id="deck"></span><span id="turn"></span></div>
-<div id="inviteBox" class="result hidden"><p>Send this link to your friend:</p><input id="invite" readonly style="width:100%;padding:10px;background:#101716;color:white;border:1px solid #496058;border-radius:8px"><div class="actions"><button id="shareInvite" class="primary hidden">Share invite</button><button id="copyInvite">Copy invite link</button></div></div><div id="connection" class="small" aria-live="polite" style="margin:8px 0"></div><div class="table"><div class="playerbar"><strong id="oppName"></strong><span class="tag" id="oppInfo"></span></div><div class="grid" id="oppRows"></div><div class="centerline">ROW VS ROW</div><div class="playerbar"><strong id="myName"></strong><span class="tag" id="myInfo"></span></div><div class="grid" id="myRows"></div><section class="handzone"><div class="playerbar"><strong id="handLabel">Your hole cards</strong><span class="tag" id="handCount"></span></div><div class="cards" id="hand"></div><div class="actions"><button id="ready" class="primary hidden">Reveal my hand</button><button id="discard">Discard selected card</button><button id="cancel">Clear selection</button><button id="rematch" class="primary hidden">Play rematch</button></div><div class="status" id="status" aria-live="polite"></div></section></div>
-<section id="result" class="result hidden" aria-live="polite"></section><details class="log"><summary>Public game log</summary><div id="log"></div></details><div class="rules">Select a card, then select a row to place it permanently. One private discard is required and does not consume a placement turn. Rows compete by standard five-card high poker ranking. This prototype reserves 20 replacement draws per player and uses hole cards when neither player wins three rows. Private online play, no in-game wagering.</div></section>
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{
+  margin:0;
+  font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(circle at top, rgba(73,119,102,.28), transparent 28%),
+    linear-gradient(180deg, #101a17 0%, #09110f 65%);
+  overscroll-behavior-y:none;
+}
+button,input{font:inherit}
+button{
+  border:1px solid var(--line-2);
+  background:linear-gradient(180deg,#223631,#1a2b27);
+  color:var(--text);
+  padding:10px 14px;
+  border-radius:12px;
+  cursor:pointer;
+  transition:transform .12s ease,border-color .12s ease, background .18s ease, opacity .12s ease, box-shadow .18s ease;
+  box-shadow:0 1px 0 rgba(255,255,255,.04) inset;
+}
+button:hover:not(:disabled){border-color:var(--gold);transform:translateY(-1px)}
+button:active:not(:disabled){transform:translateY(0)}
+button:disabled{opacity:.45;cursor:default;transform:none}
+button.primary{background:linear-gradient(180deg,#efd198,#d5ae66);color:#1a160d;border-color:#f1d8a8;font-weight:800}
+button.ghost{background:rgba(255,255,255,.02)}
+button.subtle{background:#162320}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.hidden{display:none !important}
+
+main{
+  max-width:1180px;
+  margin:0 auto;
+  padding:22px max(16px,env(safe-area-inset-right)) max(32px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
+}
+.header{
+  display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;
+  margin-bottom:18px;
+}
+.brandWrap{display:flex;flex-direction:column;gap:5px}
+.brand{
+  font-size:31px;font-weight:900;letter-spacing:.22em;color:var(--gold);
+  text-shadow:0 0 16px rgba(226,193,130,.08);
+}
+.sub{font-size:12px;color:var(--muted);letter-spacing:.05em}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap}
+
+.hero,.panel,.dock,.playerPanel,.resultCard,.inviteCard,.log, .scoreStrip{
+  background:linear-gradient(180deg,rgba(22,34,31,.98),rgba(16,26,24,.98));
+  border:1px solid var(--line);
+  border-radius:18px;
+  box-shadow:var(--shadow);
+}
+.hero{padding:22px}
+.hero h1,.resultCard h2{margin:0 0 10px;color:var(--gold);font-size:26px}
+.hero p{margin:0;color:#d3dfda;line-height:1.55;max-width:62ch}
+.hero .actions{margin-top:18px;justify-content:flex-start}
+
+.scoreStrip{padding:12px 14px;margin-bottom:12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.metric{padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.04);min-height:74px}
+.metric .label{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-bottom:8px}
+.metric .value{font-size:15px;font-weight:750;line-height:1.35}
+.metric strong{color:var(--gold)}
+.metric.activeTurn{border-color:rgba(226,193,130,.45);box-shadow:0 0 0 1px rgba(226,193,130,.14) inset}
+
+.inviteCard{padding:14px;margin-bottom:12px}
+.inviteRow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#invite{flex:1;min-width:240px;padding:12px 14px;border-radius:12px;border:1px solid var(--line-2);background:#0d1513;color:var(--text)}
+.note{font-size:12px;color:var(--muted)}
+.connection{margin:6px 2px 12px;color:var(--muted);font-size:12px;min-height:16px}
+
+.tableShell{
+  position:relative;
+  padding:16px;
+  border-radius:28px;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(53,104,85,.22), transparent 45%),
+    linear-gradient(180deg,#17372f,#0e221d 70%);
+  border:1px solid #335048;
+  box-shadow:inset 0 0 0 5px rgba(10,19,17,.55), var(--shadow);
+}
+.tableCenterBadge{
+  margin:12px auto;
+  width:max-content;
+  padding:7px 14px;
+  border-radius:999px;
+  border:1px solid rgba(226,193,130,.25);
+  color:var(--gold);
+  background:rgba(0,0,0,.16);
+  font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+}
+.playerPanel{padding:12px;background:rgba(12,23,20,.5);box-shadow:none}
+.playerPanel.active{border-color:rgba(111,208,164,.55);box-shadow:0 0 0 1px rgba(111,208,164,.18) inset, 0 0 22px rgba(111,208,164,.08)}
+.playerTop{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.playerIdentity{display:flex;align-items:center;gap:10px}
+.avatar{
+  width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
+  font-weight:800;background:linear-gradient(180deg,#2c413c,#1a2b27);border:1px solid var(--line-2);color:var(--gold)
+}
+.playerName{font-weight:850;font-size:16px}
+.playerMeta{font-size:12px;color:var(--muted)}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{
+  border-radius:999px;padding:6px 10px;font-size:11px;letter-spacing:.03em;
+  border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);color:#d8e4df
+}
+.pill.good{border-color:rgba(111,208,164,.35);color:var(--green-2)}
+.pill.warn{border-color:rgba(226,193,130,.35);color:var(--gold)}
+.pill.bad{border-color:rgba(225,127,127,.35);color:#ffb7b7}
+
+.rows{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.rowBox{
+  min-width:0;position:relative;
+  border-radius:16px;padding:10px 8px 8px;
+  background:linear-gradient(180deg,rgba(19,43,35,.75),rgba(15,32,27,.78));
+  border:1px solid rgba(121,153,141,.32);
+  transition:border-color .14s ease, transform .12s ease, box-shadow .16s ease, background .16s ease;
+}
+.rowBox.playable{cursor:pointer;border-color:rgba(226,193,130,.6);box-shadow:0 0 0 1px rgba(226,193,130,.14) inset}
+.rowBox.playable:hover,.rowBox.playable.dragOver{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 0 0 1px rgba(226,193,130,.22) inset, 0 10px 24px rgba(0,0,0,.18);background:linear-gradient(180deg,rgba(34,68,56,.9),rgba(20,42,34,.92))}
+.rowBox.win{border-color:rgba(111,208,164,.68);box-shadow:0 0 0 1px rgba(111,208,164,.18) inset}
+.rowBox.lose{border-color:rgba(225,127,127,.55)}
+.rowBox.tie{border-color:rgba(226,193,130,.48)}
+.rowHeader{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.rowTitle{font-size:11px;color:#c4d5cf;text-transform:uppercase;letter-spacing:.14em}
+.rowState{font-size:10px;color:var(--muted);text-align:right;min-height:13px}
+.slotRow{display:flex;gap:4px;justify-content:center;min-height:58px}
+.card{
+  width:clamp(28px,4.6vw,54px);aspect-ratio:.72;border-radius:9px;background:#f7f4eb;color:#1a2422;
+  border:1px solid #ddd8c7;box-shadow:0 4px 10px rgba(0,0,0,.18);
+  display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:4px 3px;font-weight:850;line-height:1;
+  position:relative;overflow:hidden;transform-origin:center bottom;
+}
+.card.red{color:#bf3140}
+.card.back{
+  background:repeating-linear-gradient(45deg,#244a55,#244a55 5px,#2f6070 5px,#2f6070 10px);
+  color:#dceaf1;border-color:#88a4ae
+}
+.card.empty{
+  background:rgba(10,24,21,.32);color:#6d8d84;border:1px dashed rgba(113,145,133,.5);box-shadow:none;justify-content:center;font-weight:650
+}
+.card.dragging{opacity:.4}
+.card.selected{transform:translateY(-6px);box-shadow:0 8px 18px rgba(0,0,0,.24), 0 0 0 3px rgba(226,193,130,.7)}
+.card.placePulse{animation:cardPulse .42s ease}
+.card.lastMove{box-shadow:0 0 0 2px rgba(139,195,255,.85),0 10px 22px rgba(21,119,197,.25)}
+.card .top,.card .bottom{font-size:.88em;width:100%;display:flex;justify-content:center}
+.card .suit{font-size:1.08em;line-height:.95}
+.card .bottom{transform:rotate(180deg)}
+.card .middle{font-size:1.08em;line-height:.95;display:grid;place-items:center;flex:1}
+@keyframes cardPulse{0%{transform:scale(.92)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+.rowRank{margin-top:7px;font-size:11px;color:#d8e6e0;text-align:center;min-height:15px;line-height:1.3}
+.verdict{font-size:10px;text-transform:uppercase;letter-spacing:.12em}
+.verdict.ahead{color:var(--green-2)}
+.verdict.behind{color:#ffb1b1}
+.verdict.tie{color:var(--gold)}
+
+.handDock{margin-top:14px;padding:14px;position:relative}
+.handTop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.handTitle{display:flex;flex-direction:column;gap:4px}
+.handTitle strong{font-size:18px}
+.handTitle span{font-size:12px;color:var(--muted)}
+.handTools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+.handRail{
+  margin-top:12px;padding:10px;border-radius:16px;border:1px solid rgba(255,255,255,.05);
+  background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.01));
+}
+.handCards{display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-height:88px}
+.handCardBtn{background:none;border:none;padding:0;box-shadow:none}
+.handCardBtn:hover:not(:disabled){transform:translateY(-2px)}
+.handCardBtn .card{width:66px;font-size:28px}
+.handActions{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.statusLine{font-size:14px;color:#e9dbb6;min-height:20px}
+.assist{font-size:12px;color:var(--muted)}
+
+.resultCard{margin-top:14px;padding:18px}
+.resultHero{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.resultHero h2{font-size:28px;margin-bottom:2px}
+.resultHero p{margin:0;color:#d0ddd7}
+.resultBadge{padding:8px 12px;border-radius:999px;font-size:12px;text-transform:uppercase;letter-spacing:.15em;border:1px solid rgba(255,255,255,.08)}
+.resultBadge.win{color:var(--green-2);border-color:rgba(111,208,164,.35)}
+.resultBadge.lose{color:#ffbbbb;border-color:rgba(225,127,127,.35)}
+.resultBadge.tie{color:var(--gold);border-color:rgba(226,193,130,.35)}
+.resultGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.miniRow{
+  padding:10px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);
+  animation:fadeUp .45s ease both;
+}
+.miniRow:nth-child(1){animation-delay:.02s}.miniRow:nth-child(2){animation-delay:.14s}.miniRow:nth-child(3){animation-delay:.26s}.miniRow:nth-child(4){animation-delay:.38s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.miniRow .miniHead{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--muted);margin-bottom:7px}
+.miniRow .miniVerdict{font-size:10px;text-transform:uppercase;letter-spacing:.14em}
+.miniRow.win{border-color:rgba(111,208,164,.45)}
+.miniRow.lose{border-color:rgba(225,127,127,.42)}
+.miniRow.tie{border-color:rgba(226,193,130,.4)}
+.miniCards{display:flex;gap:4px;justify-content:center}
+.miniCards .card{width:34px;border-radius:6px;font-size:14px;padding:2px 2px 1px}
+.holeReveal{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.revealBlock{padding:12px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06)}
+.revealBlock .topline{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:8px}
+.revealCards{display:flex;gap:5px;flex-wrap:wrap}
+.revealCards .card{width:42px;font-size:16px;padding:3px 3px 2px;border-radius:7px}
+
+.log{margin-top:14px;padding:14px 15px}
+.log summary{cursor:pointer;color:var(--muted);font-size:13px}
+.log p{margin:8px 0 0;color:#d6e1dc;font-size:13px}
+.rules{margin-top:14px;color:var(--muted);font-size:12px;line-height:1.6}
+
+@media (max-width:920px){
+  .scoreStrip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rows,.resultGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  main{padding-top:max(12px,env(safe-area-inset-top));padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right));padding-bottom:max(18px,env(safe-area-inset-bottom))}
+  .header{margin-bottom:12px}
+  .brand{font-size:24px}
+  .hero,.scoreStrip,.inviteCard,.playerPanel,.handDock,.resultCard,.log{border-radius:16px}
+  .scoreStrip{gap:8px;padding:10px}
+  .metric{min-height:68px;padding:10px}
+  .tableShell{padding:10px;border-radius:20px}
+  .playerTop{margin-bottom:8px}
+  .avatar{width:34px;height:34px;font-size:13px}
+  .playerName{font-size:14px}
+  .playerMeta{font-size:11px}
+  .rows{gap:7px}
+  .rowBox{padding:8px 5px 6px;border-radius:13px}
+  .slotRow{gap:3px;min-height:51px}
+  .card{width:clamp(28px,8.4vw,44px);border-radius:7px;font-size:14px;padding:3px 2px}
+  .rowRank{font-size:10px;min-height:13px}
+  .tableCenterBadge{margin:8px auto;font-size:10px;padding:6px 10px}
+  .handDock{position:sticky;bottom:0;z-index:5;padding:10px;background:linear-gradient(180deg,rgba(14,22,20,.98),rgba(10,17,15,.98));backdrop-filter:blur(8px)}
+  .handTop{gap:8px}
+  .handTitle strong{font-size:16px}
+  .handRail{padding:8px;border-radius:14px}
+  .handCards{gap:6px;min-height:72px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:3px}
+  .handCardBtn .card{width:50px;font-size:21px}
+  .handActions{margin-top:10px;align-items:stretch}
+  .actions{width:100%}
+  .actions button{flex:1 1 auto;min-height:44px;padding-inline:10px}
+  .statusLine{font-size:12px;min-height:16px}
+  .assist{font-size:11px}
+  .holeReveal{grid-template-columns:1fr}
+  .revealCards .card{width:36px;font-size:14px}
+}
+@media (max-width:760px) and (orientation:landscape){
+  .rows,.resultGrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .handDock{position:static}
+  .handCards{flex-wrap:wrap;overflow:visible}
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="header">
+    <div class="brandWrap">
+      <div class="brand">BADOOGI</div>
+      <div class="sub">Private heads-up play · premium table UI · mobile + desktop · v0.7</div>
+    </div>
+    <div class="toolbar">
+      <button id="sound" type="button" aria-pressed="true" class="subtle">Sound: On</button>
+      <button id="sort" type="button" class="subtle hidden">Sort: Rank</button>
+      <button id="leave" class="ghost hidden">Leave room</button>
+    </div>
+  </header>
+
+  <section id="lobby" class="hero">
+    <h1>Play with a friend</h1>
+    <p>Create a private room, send the invite link, and start a clean two-player Badoogi session on phone or desktop. No accounts, matchmaking, or extra clutter.</p>
+    <div class="actions">
+      <button id="create" class="primary">Create private room</button>
+      <button id="join" class="primary hidden">Join private room</button>
+    </div>
+    <div id="lobbyStatus" class="assist" style="margin-top:14px">Create a private table and send your friend the invitation link.</div>
+  </section>
+
+  <section id="game" class="hidden">
+    <div class="scoreStrip">
+      <div class="metric"><div class="label">Match score</div><div class="value" id="score"></div></div>
+      <div class="metric"><div class="label">Deck</div><div class="value" id="deck"></div></div>
+      <div class="metric"><div class="label">Game</div><div class="value" id="gameMeta"></div></div>
+      <div class="metric activeTurn"><div class="label">Turn</div><div class="value" id="turn"></div></div>
+    </div>
+
+    <div id="inviteBox" class="inviteCard hidden">
+      <div class="note" style="margin-bottom:8px">Send this private invite link to your friend.</div>
+      <div class="inviteRow">
+        <input id="invite" readonly>
+        <button id="shareInvite" class="primary hidden">Share</button>
+        <button id="copyInvite">Copy link</button>
+      </div>
+    </div>
+
+    <div id="connection" class="connection" aria-live="polite"></div>
+
+    <div class="tableShell">
+      <section class="playerPanel" id="oppPanel">
+        <div class="playerTop">
+          <div class="playerIdentity">
+            <div class="avatar" id="oppAvatar">F</div>
+            <div>
+              <div class="playerName" id="oppName"></div>
+              <div class="playerMeta" id="oppInfo"></div>
+            </div>
+          </div>
+          <div class="pills" id="oppPills"></div>
+        </div>
+        <div class="rows" id="oppRows"></div>
+      </section>
+
+      <div class="tableCenterBadge">Row vs Row</div>
+
+      <section class="playerPanel" id="myPanel">
+        <div class="playerTop">
+          <div class="playerIdentity">
+            <div class="avatar" id="myAvatar">Y</div>
+            <div>
+              <div class="playerName" id="myName"></div>
+              <div class="playerMeta" id="myInfo"></div>
+            </div>
+          </div>
+          <div class="pills" id="myPills"></div>
+        </div>
+        <div class="rows" id="myRows"></div>
+      </section>
+
+      <section class="handDock dock">
+        <div class="handTop">
+          <div class="handTitle">
+            <strong id="handLabel">Your hole cards</strong>
+            <span id="handCount"></span>
+          </div>
+          <div class="handTools">
+            <div class="pill warn" id="discardPill">Discard available</div>
+            <div class="pill" id="selectionState">No card selected</div>
+          </div>
+        </div>
+        <div class="handRail">
+          <div class="handCards" id="hand"></div>
+        </div>
+        <div class="handActions">
+          <div class="actions">
+            <button id="discard">Discard selected card</button>
+            <button id="cancel">Clear selection</button>
+            <button id="rematch" class="primary hidden">Play rematch</button>
+          </div>
+          <div>
+            <div class="statusLine" id="status" aria-live="polite"></div>
+            <div class="assist" id="hint">Tap or click a card, then choose a row.</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section id="result" class="resultCard hidden" aria-live="polite"></section>
+
+    <details class="log">
+      <summary>Public game log</summary>
+      <div id="log"></div>
+    </details>
+
+    <div class="rules">
+      Select a card, then place it permanently into one of your four rows. Each player must make one private discard during the game; the discard does not consume a placement turn. Rows are compared using standard five-card high poker rankings, and if neither player wins three rows, the hidden five-card hole hand breaks the tie. This version preserves the existing 20 replacement-draw-per-player implementation from prior builds.
+    </div>
+  </section>
 </main>
+
 <script src="/public-engine.js"></script>
 <script>
-const $=id=>document.getElementById(id);let mode='online',g,selected=null,view=0,covered=false,match=[0,0],draws=0,number=0,scored=true,room=null,token=null,joined=false,busy=false,version=-1,pendingRematch=false,inviteUrl='',polling=false,sessionEpoch=0;
-// Short, synthesized card sounds. No external assets or network required.
-let soundEnabled=true,audioCtx=null,noiseBuffer=null;
-function unlockAudio(){
-  if(!soundEnabled)return;
-  try{
-    if(!audioCtx){const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;audioCtx=new Audio();}
-    if(audioCtx.state==='suspended'||audioCtx.state==='interrupted')audioCtx.resume().catch(()=>{});
-  }catch(e){} // Audio must never interrupt gameplay.
+const $ = id => document.getElementById(id);
+let g, selected=null, view=0, match=[0,0], draws=0, number=0, room=null, token=null, joined=false, busy=false, version=-1, pendingRematch=false, inviteUrl='', polling=false, sessionEpoch=0;
+let soundEnabled=true, audioCtx=null, noiseBuffer=null, sortMode='rank';
+let lastAction=null, prevTurn=null, lastFinishedSig='', animateCardIds=new Set();
+
+const incoming = new URLSearchParams(location.hash.slice(1));
+const incomingRoom = incoming.get('room');
+const incomingInvite = incoming.get('invite');
+const seatKey = r => 'badoogi-seat-'+r;
+
+function name(i){return i===view ? 'You' : 'Friend';}
+function initials(label){return label.split(' ').map(x=>x[0]).join('').slice(0,2).toUpperCase();}
+function cardText(c){return RANKS[c.r]+c.s;}
+function active(){return !!g && joined && !busy && !g.result && g.turn===view;}
+function vibration(pattern){ if(navigator.vibrate) navigator.vibrate(pattern); }
+
+function sortCards(cards){
+  const arr = cards.slice();
+  if(sortMode==='suit') return arr.sort((a,b)=>a.s.localeCompare(b.s)||b.r-a.r||a.id-b.id);
+  return arr.sort((a,b)=>b.r-a.r||a.s.localeCompare(b.s)||a.id-b.id);
 }
-function cardSound(kind){
-  if(!soundEnabled)return;
+
+function unlockAudio(){
+  if(!soundEnabled) return;
   try{
-    if(!audioCtx||audioCtx.state!=='running')return;
-    const a=audioCtx,t=a.currentTime+.005;
-    if(!noiseBuffer){noiseBuffer=a.createBuffer(1,Math.ceil(a.sampleRate*.4),a.sampleRate);const data=noiseBuffer.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;}
-    function noise(start,duration,from,to,peak,attack,q){
-      const source=a.createBufferSource(),filter=a.createBiquadFilter(),gain=a.createGain();source.buffer=noiseBuffer;filter.type='bandpass';filter.Q.value=q;
-      filter.frequency.setValueAtTime(from,start);filter.frequency.exponentialRampToValueAtTime(to,start+duration);
-      gain.gain.setValueAtTime(.0001,start);gain.gain.linearRampToValueAtTime(peak,start+attack);gain.gain.exponentialRampToValueAtTime(.0001,start+duration);
-      source.connect(filter);filter.connect(gain);gain.connect(a.destination);source.start(start);source.stop(start+duration+.005);
-    }
-    function tap(start,duration,from,to,peak){
-      const osc=a.createOscillator(),gain=a.createGain();osc.type='sine';osc.frequency.setValueAtTime(from,start);osc.frequency.exponentialRampToValueAtTime(to,start+duration);gain.gain.setValueAtTime(peak,start);gain.gain.exponentialRampToValueAtTime(.0001,start+duration);osc.connect(gain);gain.connect(a.destination);osc.start(start);osc.stop(start+duration+.005);
-    }
-    if(kind==='discard'){
-      // Airy, descending paper slide with a soft landing.
-      noise(t,.21,4600,650,.15,.045,.8);noise(t+.14,.09,1500,430,.075,.008,1);tap(t+.17,.065,160,80,.035);
-    }else{
-      // Quick paper flick followed by a crisp, felt-damped tap.
-      noise(t,.07,3300,1500,.15,.004,.75);noise(t+.018,.06,1250,400,.11,.003,1.1);tap(t+.016,.055,205,95,.095);
-    }
-  }catch(e){} // Unsupported or interrupted audio is non-fatal.
+    if(!audioCtx){const Audio = window.AudioContext||window.webkitAudioContext; if(!Audio) return; audioCtx=new Audio();}
+    if(audioCtx.state==='suspended'||audioCtx.state==='interrupted') audioCtx.resume().catch(()=>{});
+  }catch(e){}
 }
 document.addEventListener('pointerdown',unlockAudio,{passive:true});
-document.addEventListener('keydown',unlockAudio);document.addEventListener('click',unlockAudio,{passive:true});
-$('sound').onclick=()=>{soundEnabled=!soundEnabled;$('sound').textContent=`Sound: ${soundEnabled?'On':'Off'}`;$('sound').setAttribute('aria-pressed',String(soundEnabled));if(soundEnabled)unlockAudio();};
-function name(i){return i===view?'You':'Friend';}
-function cardText(c){return RANKS[c.r]+c.s;}
-function cardEl(c,click=false,hidden=false){const el=document.createElement(click?'button':'div');el.className='card'+(hidden?' back':!c?' empty':c.s==='♦'||c.s==='♥'?' red':'');if(hidden){el.textContent='◆';el.setAttribute('aria-label','Hidden card');}else if(!c){el.textContent='·';el.setAttribute('aria-label','Empty slot');}else{el.innerHTML=`<span>${RANKS[c.r]}</span><span class="suit">${c.s}</span>`;el.setAttribute('aria-label',cardText(c));if(click){el.type='button';if(selected===c.id)el.classList.add('selected');el.setAttribute('aria-pressed',selected===c.id);el.onclick=()=>{selected=selected===c.id?null:c.id;render();};}}return el;}
-function active(){return !!g&&joined&&!busy&&!g.result&&g.turn===view;}
-async function doMove(row){if(!active()||selected===null)return;const id=selected;selected=null;await action('move',{id,row});}
-function renderRows(i,container){container.replaceChildren();g.p[i].rows.forEach((r,j)=>{const b=document.createElement('div');const can=i===view&&active()&&selected!==null&&r.length<5;b.className='rowbox'+(can?' playable':'');if(g.result){const v=g.result.rows[j]*(i===0?1:-1);b.classList.add(v===1?'win':v===-1?'lose':'tie');}const l=document.createElement('div');l.className='rowlabel';l.textContent=can?`Place in row ${j+1}`:`Row ${j+1}`;const cs=document.createElement('div');cs.className='cards';for(let k=0;k<5;k++)cs.append(cardEl(r[k]));const rank=document.createElement('div');rank.className='rank';rank.textContent=handName(r)+(g.result?(g.result.rows[j]===0?' · Tie':g.result.rows[j]*(i===0?1:-1)>0?' · Won':' · Lost'):'');b.append(l,cs,rank);if(can){b.tabIndex=0;b.setAttribute('role','button');b.setAttribute('aria-label',`Place selected card in row ${j+1}`);b.onclick=()=>doMove(j);b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();doMove(j);}};}container.append(b);});}
-function render(){const me=g.p[view],op=g.p[1-view],finished=!!g.result,can=active();$('score').innerHTML=`Game ${number} · <strong>${name(0)} ${match[0]} – ${match[1]} ${name(1)}</strong>${draws?` · ${draws} draw${draws===1?'':'s'}`:''}`;$('deck').textContent=`Deck: ${g.deck.length} cards`;$('turn').textContent=finished?'Game complete':`${name(g.turn)} to act · ${name(g.first)} started`;$('myName').textContent=name(view);$('oppName').textContent=name(1-view);$('myInfo').textContent=`${me.rows.flat().length}/20 placed · Discard ${me.discard?'used':'available'}`;$('oppInfo').textContent=`${op.rows.flat().length}/20 placed · ${op.hand.length} hole cards · Discard ${op.discard?'used':'available'}`;renderRows(1-view,$('oppRows'));renderRows(view,$('myRows'));$('handLabel').textContent='Your hole cards';$('handCount').textContent=`${me.hand.length} cards · ${20-me.draws} draws left`;$('hand').replaceChildren();for(const c of me.hand.slice().sort((a,b)=>b.r-a.r||a.id-b.id))$('hand').append(cardEl(c,can,!finished&&covered));$('ready').classList.toggle('hidden',!covered||finished);$('discard').classList.toggle('hidden',covered||finished);$('cancel').classList.toggle('hidden',covered||finished);$('discard').disabled=!can||selected===null||!!me.discard;$('cancel').disabled=selected===null||!can;$('rematch').classList.toggle('hidden',!finished);$('rematch').disabled=busy||pendingRematch;$('rematch').textContent=pendingRematch?'Waiting for friend…':'Play rematch';let s=!joined?'Waiting for your friend to join…':finished?'Game complete. Play a rematch to alternate the first player.':covered?`Pass the device to ${name(view)}, then reveal their cards.`:!can?`${busy?'Sending move…':name(g.turn)+' is playing…'}`:me.rows.every(r=>r.length===5)?'All rows are full. Select your mandatory discard to finish.':selected!==null?'Choose a highlighted row, or discard the selected card.':'Select a card to begin your move.';$('status').textContent=s;$('log').replaceChildren();for(const e of g.log.slice().reverse()){const p=document.createElement('p');p.textContent=e.action==='discard'?`${name(e.i)} discarded a private card.`:`${name(e.i)} placed ${cardText(e.c)} in row ${e.row+1}.`;$('log').append(p);}const result=$('result');result.classList.toggle('hidden',!finished);result.replaceChildren();if(finished){const h=document.createElement('h2');h.textContent=g.result.winner===null?'Draw':`${name(g.result.winner)} wins!`;const p=document.createElement('p');const w=g.result.wins,t=4-w[0]-w[1];p.textContent=`Rows: ${name(0)} ${w[0]} – ${w[1]} ${name(1)}${t?` · ${t} tied`:''}. ${g.result.reason==='holes'?'Hole-card tiebreaker used.':'Three or more rows won.'}`;result.append(h,p);if(g.result.reason==='holes'){for(let i=0;i<2;i++){const rr=document.createElement('div');rr.className='reveal';const lbl=document.createElement('span');lbl.textContent=`${name(i)} · ${handName(g.p[i].hand)}`;const cs=document.createElement('div');cs.className='cards';for(const c of g.p[i].hand)cs.append(cardEl(c));rr.append(lbl,cs);result.append(rr);}}}}
+document.addEventListener('keydown',unlockAudio);
+document.addEventListener('click',unlockAudio,{passive:true});
 
-const fragment=new URLSearchParams(location.hash.slice(1));const incomingRoom=fragment.get('room'),incomingInvite=fragment.get('invite');
-const key=r=>'badoogi-seat-'+r;
-async function api(path,body){const res=await fetch('/api/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),cache:'no-store'});const data=await res.json();if(!res.ok)throw Error(data.error||'Connection failed');return data;}
-function lobbyError(e){$('lobbyStatus').textContent=e.message;}
-function enter(data){sessionEpoch++;room=data.room;token=data.token;view=data.seat;version=-1;g=null;selected=null;localStorage.setItem(key(room),JSON.stringify({token,seat:view}));localStorage.setItem('badoogi-last-room',room);history.replaceState(null,'',location.pathname+'#room='+encodeURIComponent(room));$('lobby').classList.add('hidden');$('game').classList.remove('hidden');$('leave').classList.remove('hidden');accept(data.state);}
-function accept(s){if(s.version<version)return;const old=g;if(old&&s.number===number&&s.version>version){for(const e of s.game.log.slice(old.log.length))cardSound(e.action==='discard'?'discard':'place');}if(!old||s.number!==number||!s.game.p[view].hand.some(c=>c.id===selected)||s.game.turn!==view)selected=null;g=s.game;number=s.number;match=s.match;draws=s.draws;joined=s.joined;pendingRematch=s.rematch[view];version=s.version;inviteUrl=s.invite?location.origin+location.pathname+'#room='+encodeURIComponent(room)+'&invite='+encodeURIComponent(s.invite):'';$('inviteBox').classList.toggle('hidden',!inviteUrl);$('invite').value=inviteUrl;$('shareInvite').classList.toggle('hidden',!inviteUrl||typeof navigator.share!=='function');$('connection').textContent=joined?'Connected · private table':'Waiting for your friend';render();}
-async function action(type,extra={}){if(busy)return;busy=true;const epoch=sessionEpoch;render();try{const s=await api(type,{room,token,version,...extra});if(epoch===sessionEpoch)accept(s);}catch(e){if(epoch===sessionEpoch)$('connection').textContent=e.message;}finally{if(epoch===sessionEpoch){busy=false;render();}}}
-async function poll(){if(!room||!token||busy||polling)return;polling=true;const epoch=sessionEpoch;try{const s=await api('state',{room,token});if(epoch===sessionEpoch){if(s.version!==version||$('connection').textContent.startsWith('Reconnecting'))accept(s);}}catch(e){if(epoch===sessionEpoch)$('connection').textContent='Reconnecting · '+e.message;}finally{polling=false;}}
-$('create').onclick=async()=>{if(busy)return;busy=true;$('create').disabled=true;try{enter(await api('create',{}));}catch(e){lobbyError(e);}finally{busy=false;$('create').disabled=false;if(g)render();}};
-$('join').onclick=async()=>{if(busy)return;busy=true;$('join').disabled=true;try{enter(await api('join',{room:incomingRoom,invite:incomingInvite}));}catch(e){lobbyError(e);}finally{busy=false;$('join').disabled=false;if(g)render();}};
-$('shareInvite').onclick=async()=>{if(!inviteUrl)return;try{await navigator.share({title:'Badoogi',text:'Join my private Badoogi game',url:inviteUrl});}catch(e){if(e.name!=='AbortError')$('connection').textContent='Sharing unavailable. Use Copy invite link.';}};
-$('copyInvite').onclick=async()=>{try{await navigator.clipboard.writeText(inviteUrl);$('copyInvite').textContent='Link copied';}catch(e){$('invite').focus();$('invite').select();$('invite').setSelectionRange(0,$('invite').value.length);$('connection').textContent='Copy the selected link manually.';}};
-$('leave').onclick=()=>{if(!room){location.hash='';location.reload();return;}if(confirm('Leave this room on this device?')){localStorage.removeItem('badoogi-last-room');localStorage.removeItem(key(room));location.href=location.pathname;}};
-$('discard').onclick=()=>doMove('discard');$('cancel').onclick=()=>{selected=null;render();};$('rematch').onclick=()=>action('rematch');
-async function init(){const r=incomingRoom||localStorage.getItem('badoogi-last-room');if(r){try{const saved=JSON.parse(localStorage.getItem(key(r))||'null');if(saved){const state=await api('state',{room:r,token:saved.token});enter({room:r,...saved,state});return;}}catch(e){localStorage.removeItem(key(r));localStorage.removeItem('badoogi-last-room');$('lobbyStatus').textContent='Previous room is unavailable. Create or join a new room.';}}if(incomingRoom&&incomingInvite){$('join').classList.remove('hidden');$('lobbyStatus').textContent='You have been invited to a private Badoogi table.';}}
-init();setInterval(poll,850);document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll();});window.addEventListener('online',poll);
+function ensureNoise(){
+  if(noiseBuffer || !audioCtx) return;
+  noiseBuffer = audioCtx.createBuffer(1, Math.ceil(audioCtx.sampleRate*.5), audioCtx.sampleRate);
+  const data = noiseBuffer.getChannelData(0);
+  for(let i=0;i<data.length;i++) data[i] = Math.random()*2-1;
+}
+function noise(start,duration,from,to,peak,attack,q){
+  ensureNoise();
+  const a=audioCtx, source=a.createBufferSource(), filter=a.createBiquadFilter(), gain=a.createGain();
+  source.buffer=noiseBuffer; filter.type='bandpass'; filter.Q.value=q;
+  filter.frequency.setValueAtTime(from,start); filter.frequency.exponentialRampToValueAtTime(Math.max(50,to),start+duration);
+  gain.gain.setValueAtTime(.0001,start); gain.gain.linearRampToValueAtTime(peak,start+attack); gain.gain.exponentialRampToValueAtTime(.0001,start+duration);
+  source.connect(filter); filter.connect(gain); gain.connect(a.destination); source.start(start); source.stop(start+duration+.02);
+}
+function tone(start,duration,from,to,peak,type='sine'){
+  const a=audioCtx, osc=a.createOscillator(), gain=a.createGain();
+  osc.type=type; osc.frequency.setValueAtTime(from,start); osc.frequency.exponentialRampToValueAtTime(Math.max(60,to),start+duration);
+  gain.gain.setValueAtTime(peak,start); gain.gain.exponentialRampToValueAtTime(.0001,start+duration);
+  osc.connect(gain); gain.connect(a.destination); osc.start(start); osc.stop(start+duration+.02);
+}
+function playSfx(kind){
+  if(!soundEnabled) return;
+  try{
+    if(!audioCtx || audioCtx.state!=='running') return;
+    const t=audioCtx.currentTime+.005;
+    if(kind==='discard'){
+      noise(t,.22,4200,700,.14,.04,.8); noise(t+.12,.12,1500,430,.08,.008,1); tone(t+.17,.06,170,85,.03);
+    }else if(kind==='place'){
+      noise(t,.06,3400,1800,.12,.004,.7); noise(t+.014,.06,1300,450,.1,.004,1.1); tone(t+.018,.055,210,95,.085);
+    }else if(kind==='turn'){
+      tone(t,.08,740,900,.03,'triangle'); tone(t+.08,.09,980,1260,.035,'triangle');
+    }else if(kind==='win'){
+      tone(t,.1,520,780,.05,'triangle'); tone(t+.08,.12,880,1280,.05,'triangle'); tone(t+.19,.18,1100,1500,.04,'sine');
+    }else if(kind==='lose'){
+      tone(t,.09,520,360,.04,'triangle'); tone(t+.09,.14,330,220,.04,'sine');
+    }else if(kind==='row'){
+      tone(t,.06,760,910,.025,'triangle');
+    }
+  }catch(e){}
+}
+$('sound').onclick = () => {
+  soundEnabled=!soundEnabled;
+  $('sound').textContent='Sound: '+(soundEnabled?'On':'Off');
+  $('sound').setAttribute('aria-pressed', String(soundEnabled));
+  if(soundEnabled) unlockAudio();
+};
+$('sort').onclick = ()=>{sortMode = sortMode==='rank' ? 'suit' : 'rank'; $('sort').textContent='Sort: '+(sortMode==='rank'?'Rank':'Suit'); render();};
 
-</script></body></html>
+function rowPreviewStatus(playerIndex,rowIndex){
+  const mine = g.p[playerIndex].rows[rowIndex];
+  const theirs = g.p[1-playerIndex].rows[rowIndex];
+  if(mine.length===5 && theirs.length===5){
+    const cmp = compare(rankHand(mine), rankHand(theirs));
+    if(cmp===0) return {cls:'tie', text:'Tied'};
+    return cmp===1 ? {cls:'ahead', text:'Ahead'} : {cls:'behind', text:'Behind'};
+  }
+  if(mine.length===5 && theirs.length<5) return {cls:'ahead', text:'Set'};
+  if(mine.length<5 && theirs.length===5) return {cls:'warn', text:'Need 5'};
+  return {cls:'', text:mine.length+'/5'};
+}
+
+function buildCard(c,{button=false, hidden=false, selectedState=false, small=false, lastMoveCard=false, animate=false, draggable=false}={}){
+  const el = document.createElement(button ? 'button' : 'div');
+  el.className = 'card'+(hidden?' back':!c?' empty':(c.s==='♦'||c.s==='♥')?' red':'')+(selectedState?' selected':'')+(lastMoveCard?' lastMove':'')+(animate?' placePulse':'');
+  if(button){ el.type='button'; el.classList.add('handCardBtn'); }
+  if(!c){ el.textContent='·'; el.setAttribute('aria-label','Empty slot'); return el; }
+  if(hidden){ el.innerHTML='<span class="middle">◆</span>'; el.setAttribute('aria-label','Hidden card'); return el; }
+  el.innerHTML = `<span class="top">${RANKS[c.r]}</span><span class="middle suit">${c.s}</span><span class="bottom">${RANKS[c.r]}</span>`;
+  el.setAttribute('aria-label', cardText(c));
+  if(draggable){ el.draggable = true; el.addEventListener('dragstart',e=>{ selected=c.id; render(); e.dataTransfer.setData('text/plain', String(c.id)); el.classList.add('dragging'); }); el.addEventListener('dragend',()=>el.classList.remove('dragging')); }
+  return el;
+}
+
+async function doMove(row){
+  if(!active() || selected===null) return;
+  const id = selected;
+  selected = null;
+  await action('move',{id,row});
+}
+
+function makePill(text,cls=''){const el=document.createElement('div');el.className='pill'+(cls?' '+cls:'');el.textContent=text;return el;}
+
+function renderPills(index, container){
+  container.replaceChildren();
+  const p = g.p[index];
+  container.append(
+    makePill((index===g.first ? 'Started' : 'Second to act'), index===g.first ? 'warn' : ''),
+    makePill((p.discard ? 'Discard used' : 'Discard ready'), p.discard ? 'good' : 'warn'),
+    makePill(`${p.rows.flat().length}/20 placed`, ''));
+  if(!g.result && g.turn===index) container.append(makePill('Turn to act','good'));
+}
+
+function renderRows(playerIndex, container){
+  container.replaceChildren();
+  const p = g.p[playerIndex];
+  const me = playerIndex===view;
+  p.rows.forEach((row,rowIndex)=>{
+    const box = document.createElement('div');
+    const canPlace = me && active() && selected!==null && row.length<5;
+    box.className = 'rowBox'+(canPlace?' playable':'');
+
+    let verdictInfo = rowPreviewStatus(playerIndex,rowIndex);
+    if(g.result){
+      const rel = g.result.rows[rowIndex] * (playerIndex===0 ? 1 : -1);
+      box.classList.add(rel===1?'win':rel===-1?'lose':'tie');
+      verdictInfo = rel===1 ? {cls:'ahead', text:'Won'} : rel===-1 ? {cls:'behind', text:'Lost'} : {cls:'tie', text:'Tied'};
+    }
+
+    const header = document.createElement('div'); header.className='rowHeader';
+    const title = document.createElement('div'); title.className='rowTitle'; title.textContent='Row '+(rowIndex+1);
+    const state = document.createElement('div'); state.className='rowState'; state.textContent = canPlace ? 'Drop or tap to place' : verdictInfo.text;
+    header.append(title,state);
+
+    const slotRow = document.createElement('div'); slotRow.className='slotRow';
+    for(let i=0;i<5;i++){
+      const card = row[i];
+      const isLast = !!lastAction && lastAction.action==='place' && lastAction.i===playerIndex && lastAction.row===rowIndex && card && lastAction.c && lastAction.c.id===card.id;
+      const animate = card && animateCardIds.has(card.id);
+      slotRow.append(buildCard(card,{lastMoveCard:isLast,animate}));
+    }
+
+    const rank = document.createElement('div'); rank.className='rowRank';
+    const base = row.length ? handName(row) : 'Open row';
+    rank.innerHTML = `${base} <span class="verdict ${verdictInfo.cls||''}">${verdictInfo.text}</span>`;
+
+    box.append(header,slotRow,rank);
+
+    if(canPlace){
+      box.tabIndex=0; box.setAttribute('role','button');
+      box.onclick=()=>doMove(rowIndex);
+      box.onkeydown = e=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); doMove(rowIndex);} };
+      box.addEventListener('dragover',e=>{ e.preventDefault(); box.classList.add('dragOver'); });
+      box.addEventListener('dragleave',()=>box.classList.remove('dragOver'));
+      box.addEventListener('drop',e=>{ e.preventDefault(); box.classList.remove('dragOver'); const id=Number(e.dataTransfer.getData('text/plain')); if(Number.isInteger(id)){ selected=id; doMove(rowIndex);} });
+    }
+    container.append(box);
+  });
+}
+
+function buildResult(){
+  const result = $('result');
+  result.replaceChildren();
+  const finished = !!g.result;
+  result.classList.toggle('hidden', !finished);
+  if(!finished) return;
+
+  const sig = number+':'+g.result.winner+':'+g.result.reason;
+  const badgeClass = g.result.winner===null ? 'tie' : g.result.winner===view ? 'win' : 'lose';
+
+  const hero = document.createElement('div'); hero.className='resultHero';
+  const left = document.createElement('div');
+  const h = document.createElement('h2');
+  h.textContent = g.result.winner===null ? 'Draw game' : (g.result.winner===view ? 'Victory' : 'Defeat');
+  const p = document.createElement('p');
+  const w = g.result.wins, ties = 4 - w[0] - w[1];
+  p.textContent = `Rows: ${name(0)} ${w[0]} – ${w[1]} ${name(1)}${ties ? ' · '+ties+' tied' : ''}. ${g.result.reason==='holes' ? 'Hole-card tiebreaker used.' : 'Three or more rows decided the game.'}`;
+  left.append(h,p);
+  const badge = document.createElement('div'); badge.className='resultBadge '+badgeClass; badge.textContent = g.result.reason==='holes' ? 'Hole-card tiebreaker' : 'Rows decided';
+  hero.append(left,badge);
+
+  const grid = document.createElement('div'); grid.className='resultGrid';
+  for(let rowIndex=0; rowIndex<4; rowIndex++){
+    const rel = g.result.rows[rowIndex] * (view===0 ? 1 : -1);
+    const item = document.createElement('div'); item.className='miniRow '+(rel===1?'win':rel===-1?'lose':'tie');
+    const head = document.createElement('div'); head.className='miniHead';
+    const label = document.createElement('div'); label.textContent='Row '+(rowIndex+1);
+    const verdict = document.createElement('div'); verdict.className='miniVerdict'; verdict.textContent = rel===1?'Won':rel===-1?'Lost':'Tied';
+    head.append(label, verdict);
+    const cards = document.createElement('div'); cards.className='miniCards';
+    for(const c of g.p[view].rows[rowIndex]) cards.append(buildCard(c));
+    const rank = document.createElement('div'); rank.className='assist'; rank.style.marginTop='8px'; rank.style.color='#d7e3dd'; rank.textContent = handName(g.p[view].rows[rowIndex]);
+    item.append(head,cards,rank);
+    grid.append(item);
+  }
+  result.append(hero,grid);
+
+  if(g.result.reason==='holes'){
+    const hole = document.createElement('div'); hole.className='holeReveal';
+    for(let i=0;i<2;i++){
+      const block = document.createElement('div'); block.className='revealBlock';
+      const topline = document.createElement('div'); topline.className='topline';
+      const who = document.createElement('strong'); who.textContent = name(i);
+      const hn = document.createElement('span'); hn.className='assist'; hn.textContent = handName(g.p[i].hand);
+      topline.append(who,hn);
+      const cards = document.createElement('div'); cards.className='revealCards';
+      for(const c of g.p[i].hand) cards.append(buildCard(c));
+      block.append(topline,cards);
+      hole.append(block);
+    }
+    result.append(hole);
+  }
+
+  if(sig!==lastFinishedSig){
+    if(g.result.winner===null) playSfx('row');
+    else playSfx(g.result.winner===view ? 'win' : 'lose');
+    lastFinishedSig=sig;
+  }
+}
+
+function renderLog(){
+  const log = $('log');
+  log.replaceChildren();
+  for(const e of g.log.slice().reverse()){
+    const p = document.createElement('p');
+    p.textContent = e.action==='discard' ? `${name(e.i)} discarded a private card.` : `${name(e.i)} placed ${cardText(e.c)} in row ${e.row+1}.`;
+    log.append(p);
+  }
+}
+
+function render(){
+  if(!g) return;
+  const me = g.p[view], opp = g.p[1-view], finished=!!g.result, can=active();
+  $('sort').classList.remove('hidden');
+
+  $('score').innerHTML = `<strong>${name(0)} ${match[0]} – ${match[1]} ${name(1)}</strong>${draws ? ` · ${draws} draw${draws===1?'':'s'}` : ''}`;
+  $('deck').textContent = `${g.deck.length} card${g.deck.length===1?'':'s'} remaining`;
+  $('gameMeta').textContent = `Game ${number} · ${name(g.first)} started`;
+  $('turn').textContent = finished ? 'Game complete' : (g.turn===view ? 'Your move' : 'Friend to act');
+
+  $('myName').textContent = name(view); $('oppName').textContent = name(1-view);
+  $('myAvatar').textContent = initials(name(view)); $('oppAvatar').textContent = initials(name(1-view));
+  $('myInfo').textContent = `${me.rows.flat().length}/20 placed · ${me.hand.length} hole cards · ${20-me.draws} draws left`;
+  $('oppInfo').textContent = `${opp.rows.flat().length}/20 placed · ${opp.hand.length} hole cards hidden`;
+  $('myPanel').classList.toggle('active', !finished && g.turn===view);
+  $('oppPanel').classList.toggle('active', !finished && g.turn===1-view);
+  renderPills(view, $('myPills')); renderPills(1-view, $('oppPills'));
+
+  renderRows(1-view, $('oppRows'));
+  renderRows(view, $('myRows'));
+
+  $('handLabel').textContent='Your hole cards';
+  $('handCount').textContent=`${me.hand.length} cards in hand`;
+  $('discardPill').textContent = me.discard ? 'Discard used' : 'Discard available';
+  $('discardPill').className = 'pill ' + (me.discard ? 'good' : 'warn');
+  $('selectionState').textContent = selected===null ? 'No card selected' : '1 card selected';
+
+  const hand = $('hand'); hand.replaceChildren();
+  for(const c of sortCards(me.hand)){
+    const btn = document.createElement('button'); btn.className='handCardBtn'; btn.type='button'; btn.disabled = !can;
+    btn.setAttribute('aria-pressed', String(selected===c.id));
+    btn.onclick = ()=>{ selected = selected===c.id ? null : c.id; render(); };
+    btn.append(buildCard(c,{selectedState:selected===c.id,draggable:can}));
+    hand.append(btn);
+  }
+
+  $('discard').disabled = !can || selected===null || !!me.discard;
+  $('cancel').disabled = !can || selected===null;
+  $('rematch').classList.toggle('hidden', !finished);
+  $('rematch').disabled = busy || pendingRematch;
+  $('rematch').textContent = pendingRematch ? 'Waiting for friend…' : 'Play rematch';
+
+  let status=''; let hint='';
+  if(!joined){ status='Waiting for your friend to join…'; hint='Share the invite link to begin.'; }
+  else if(finished){ status='Game complete.'; hint='Start a rematch to alternate the first player.'; }
+  else if(!can){ status = busy ? 'Sending move…' : (g.turn===view ? 'Refreshing game state…' : 'Friend is playing…'); hint='Watch the board and plan your rows.'; }
+  else if(me.rows.every(r=>r.length===5) && !me.discard){ status='All four rows are complete.'; hint='Use your mandatory discard to finish the game.'; }
+  else if(selected!==null){ status='Card selected.'; hint='Place it in a highlighted row, or discard it if your discard is still available.'; }
+  else { status='Your move.'; hint='Tap/click a card, then a row. On desktop, you can also drag cards into rows.'; }
+  $('status').textContent=status;
+  $('hint').textContent=hint;
+
+  renderLog();
+  buildResult();
+}
+
+async function api(path,body){
+  const res = await fetch('/api/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),cache:'no-store'});
+  const data = await res.json();
+  if(!res.ok) throw Error(data.error || 'Connection failed');
+  return data;
+}
+function lobbyError(e){ $('lobbyStatus').textContent=e.message; }
+
+function accept(s){
+  if(s.version < version) return;
+  const old = g;
+
+  if(old && s.number===number && s.version>version){
+    const newLogs = s.game.log.slice(old.log.length);
+    for(const e of newLogs){
+      lastAction = e;
+      if(e.action==='discard') playSfx('discard');
+      else { playSfx('place'); playSfx('row'); if(e.c) animateCardIds.add(e.c.id); }
+    }
+  } else if(!old || s.number!==number){
+    lastAction = null; animateCardIds.clear(); lastFinishedSig='';
+  }
+
+  g = s.game; number=s.number; match=s.match; draws=s.draws; joined=s.joined; pendingRematch=s.rematch[view]; version=s.version;
+  inviteUrl = s.invite ? location.origin+location.pathname+'#room='+encodeURIComponent(room)+'&invite='+encodeURIComponent(s.invite) : '';
+
+  if(old && old.turn!==g.turn && !g.result && g.turn===view){ playSfx('turn'); vibration([25,30,25]); }
+  prevTurn = g.turn;
+
+  $('inviteBox').classList.toggle('hidden', !inviteUrl);
+  $('invite').value = inviteUrl;
+  $('shareInvite').classList.toggle('hidden', !inviteUrl || typeof navigator.share!=='function');
+  $('connection').textContent = joined ? 'Connected · private room live' : 'Waiting for your friend to join';
+
+  if(selected!==null && !g.p[view].hand.some(c=>c.id===selected)) selected=null;
+  render();
+  if(animateCardIds.size) setTimeout(()=>{ animateCardIds.clear(); render(); }, 450);
+}
+
+function enter(data){
+  sessionEpoch++;
+  room=data.room; token=data.token; view=data.seat; version=-1; g=null; selected=null;
+  localStorage.setItem(seatKey(room), JSON.stringify({token,seat:view}));
+  localStorage.setItem('badoogi-last-room', room);
+  history.replaceState(null,'',location.pathname+'#room='+encodeURIComponent(room));
+  $('lobby').classList.add('hidden'); $('game').classList.remove('hidden'); $('leave').classList.remove('hidden');
+  accept(data.state);
+}
+
+async function action(type,extra={}){
+  if(busy) return;
+  busy=true; const epoch=sessionEpoch; render();
+  try{
+    const s = await api(type,{room,token,version,...extra});
+    if(epoch===sessionEpoch) accept(s);
+  }catch(e){ if(epoch===sessionEpoch) $('connection').textContent=e.message; }
+  finally{ if(epoch===sessionEpoch){ busy=false; render(); } }
+}
+
+async function poll(){
+  if(!room || !token || busy || polling) return;
+  polling=true; const epoch=sessionEpoch;
+  try{
+    const s = await api('state',{room,token});
+    if(epoch===sessionEpoch && (s.version!==version || $('connection').textContent.startsWith('Reconnecting'))) accept(s);
+  }catch(e){ if(epoch===sessionEpoch) $('connection').textContent='Reconnecting · '+e.message; }
+  finally{ polling=false; }
+}
+
+$('create').onclick = async()=>{ if(busy) return; busy=true; $('create').disabled=true; try{ enter(await api('create',{})); }catch(e){ lobbyError(e); } finally { busy=false; $('create').disabled=false; if(g) render(); } };
+$('join').onclick = async()=>{ if(busy) return; busy=true; $('join').disabled=true; try{ enter(await api('join',{room:incomingRoom,invite:incomingInvite})); }catch(e){ lobbyError(e); } finally { busy=false; $('join').disabled=false; if(g) render(); } };
+$('shareInvite').onclick = async()=>{ if(!inviteUrl) return; try{ await navigator.share({title:'Badoogi', text:'Join my private Badoogi game', url:inviteUrl}); }catch(e){ if(e.name!=='AbortError') $('connection').textContent='Sharing unavailable. Use Copy link.'; } };
+$('copyInvite').onclick = async()=>{ try{ await navigator.clipboard.writeText(inviteUrl); $('copyInvite').textContent='Copied'; setTimeout(()=>{$('copyInvite').textContent='Copy link';},1200); }catch(e){ $('invite').focus(); $('invite').select(); $('connection').textContent='Copy the selected link manually.'; } };
+$('leave').onclick = ()=>{ if(!room){ location.hash=''; location.reload(); return; } if(confirm('Leave this room on this device?')){ localStorage.removeItem('badoogi-last-room'); localStorage.removeItem(seatKey(room)); location.href=location.pathname; } };
+$('discard').onclick = ()=>doMove('discard');
+$('cancel').onclick = ()=>{ selected=null; render(); };
+$('rematch').onclick = ()=>action('rematch');
+
+async function init(){
+  const r = incomingRoom || localStorage.getItem('badoogi-last-room');
+  if(r){
+    try{
+      const saved = JSON.parse(localStorage.getItem(seatKey(r)) || 'null');
+      if(saved){
+        const state = await api('state',{room:r,token:saved.token});
+        enter({room:r,...saved,state});
+        return;
+      }
+    }catch(e){
+      localStorage.removeItem(seatKey(r));
+      localStorage.removeItem('badoogi-last-room');
+      $('lobbyStatus').textContent='Previous room is unavailable. Create or join a new room.';
+    }
+  }
+  if(incomingRoom && incomingInvite){ $('join').classList.remove('hidden'); $('lobbyStatus').textContent='You have been invited to a private Badoogi table.'; }
+}
+
+init();
+setInterval(poll,850);
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) poll(); });
+window.addEventListener('online',poll);
+</script>
+</body>
+</html>
